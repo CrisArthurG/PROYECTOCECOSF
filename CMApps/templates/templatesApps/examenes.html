@@ -1,0 +1,81 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Quiénes Somos - Cecosf Atacama{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exámenes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .search-container input[type="text"] {
+            width: 50%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <form method="GET" action="{% url 'examenes' %}">
+            <input type="text" name="rut" placeholder="Ingrese su RUT" value="{{ request.GET.rut }}">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>RUT</th>
+                <th>Nombre Examen</th>
+                <th>Fecha</th>
+                <th>Archivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for examen in examenes %}
+            <tr>
+                <td>{{ examen.rut }}</td>
+                <td>{{ examen.nombre_examen }}</td>
+                <td>{{ examen.fecha|date:"d/m/Y" }}</td>
+                <td><a href="{{ examen.archivo.url }}" target="_blank">{{ examen.archivo.name }}</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No se encontraron exámenes.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+
+{% endblock %}

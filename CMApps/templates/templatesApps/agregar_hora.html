@@ -1,0 +1,46 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Agregar Horas Disponibles{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Agregar Horas Disponibles</h2>
+
+    <!-- Mostrar mensajes de éxito o error -->
+    {% if messages %}
+        <div class="alert alert-success">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Agregar Hora</button>
+    </form>
+
+    <h3>Horas Disponibles Actuales</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hora in horas_disponibles %}
+                <tr>
+                    <td>{{ hora.fecha }}</td>
+                    <td>{{ hora.hora }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center">No hay horas disponibles para mostrar.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

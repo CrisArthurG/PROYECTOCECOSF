@@ -1,0 +1,47 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Horas Disponibles{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Horas Disponibles del Médico</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hora in horas_disponibles %}
+                <tr id="hora-{{ hora.id }}">
+                    <td>{{ hora.fecha|date:"d/m/Y" }}</td>
+                    <td>{{ hora.hora|time:"H:i" }}</td>
+                    <td>
+                        {% if hora.id in horas_ocupadas %}
+                            Ocupada
+                        {% else %}
+                            Disponible
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if hora.id not in horas_ocupadas %}
+                            <form action="{% url 'eliminar_hora' hora.id %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">No hay horas disponibles para mostrar.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

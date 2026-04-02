@@ -1,0 +1,150 @@
+{% extends 'templatesApps/base.html' %}
+{% block title %}Registro - Cecosf Atacama{% endblock %}
+
+{% block content %}
+
+<style>
+   .register-container {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark)); /* Fondo azul */
+        padding: 2rem 3rem;
+        margin: 2rem auto;
+        border-radius: 20px;
+        max-width: 400px;
+        color: white;
+        text-align: center;
+    }
+
+    .register-container h2 {
+        margin-bottom: 1.5rem;
+        color: white;
+    }
+
+    .register-container form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+    }
+
+    .form-group label {
+        width: 40%; 
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .form-group input {
+        flex: 1;
+        padding: 0.8rem;
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .register-container button {
+        padding: 0.8rem;
+        border-radius: 10px;
+        border: none;
+        background: #1E90FF; 
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .register-container button:hover {
+        background: var(--primary-dark);
+        color: white;
+    }
+
+    .register-container .links {
+        margin-top: 1rem;
+    }
+
+    .register-container .links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .register-container .links a:hover {
+        color: #ADD8E6;
+    }
+</style>
+
+<div class="register-container">
+    <h2>Registro</h2>
+    
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.RUT.id_for_label }}">RUT (Ej: 12345678-K)</label>
+            {{ form.RUT }}
+            {% if form.RUT.errors %}
+            <div class="error-message">{{ form.RUT.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.nombre_completo.id_for_label }}">Nombre Completo</label>
+            {{ form.nombre_completo }}
+            {% if form.nombre_completo.errors %}
+            <div class="error-message">{{ form.nombre_completo.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.fecha_nacimiento.id_for_label }}">Fecha de Nacimiento</label>
+            {{ form.fecha_nacimiento }}
+            {% if form.fecha_nacimiento.errors %}
+            <div class="error-message">{{ form.fecha_nacimiento.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Correo Electrónico</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <div class="error-message">{{ form.email.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">Contraseña</label>
+            {{ form.password }}
+            {% if form.password.errors %}
+            <div class="error-message">{{ form.password.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.confirm_password.id_for_label }}">Confirmar Contraseña</label>
+            {{ form.confirm_password }}
+            {% if form.confirm_password.errors %}
+            <div class="error-message">{{ form.confirm_password.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">Registrarse</button>
+    </form>
+    <div class="links">
+        <a href="{% url 'iniciar_sesion' %}">¿Ya tienes una cuenta? Inicia sesión</a>
+    </div>
+</div>
+
+{% endblock %}

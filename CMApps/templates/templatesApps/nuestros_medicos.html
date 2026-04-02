@@ -1,0 +1,121 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Quiénes Somos - Cecosf Atacama{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        .doctor-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .doctor-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+        
+        .doctor-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .doctor-description {
+            color: #666;
+            font-size: 14px;
+            margin: 0 0 15px 0;
+            line-height: 1.4;
+        }
+        
+        .specialties {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .specialty {
+            background: #f5f5f5;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="doctor-grid">
+            <!-- Doctor 1 - Hombre -->
+            <div class="doctor-card">
+                <img src="https://www.clinicauandes.cl/images/default-source/default-album/medicos/m/dr-emilio_muse_398x263_30092019.jpg?sfvrsn=a3480827_2" alt="Dr. Carlos Mendoza" class="doctor-image">
+                <h3 class="doctor-name">Dr. Carlos Mendoza</h3>
+                <p class="doctor-description">Especialista con más de 15 años de experiencia en cardiología intervencionista. Dedicado a la prevención y tratamiento de enfermedades cardiovasculares.</p>
+                <div class="specialties">
+                    <span class="specialty">Cardiología</span>
+                    <span class="specialty">Medicina Interna</span>
+                </div>
+            </div>
+            
+            <!-- Doctor 2 - Mujer -->
+            <div class="doctor-card">
+                <img src="https://www.clinicauandes.cl/images/default-source/default-album/medicos/c/dra-claudia_campusano_montano_-398x263_16102019.jpg?sfvrsn=96a1031b_2" alt="Dra. Ana María Valencia" class="doctor-image">
+                <h3 class="doctor-name">Dra. Ana María Valencia</h3>
+                <p class="doctor-description">Pediatra especializada en desarrollo infantil temprano. Enfoque en medicina preventiva y promoción de hábitos saludables desde la primera infancia.</p>
+                <div class="specialties">
+                    <span class="specialty">Pediatría</span>
+                    <span class="specialty">Desarrollo Infantil</span>
+                </div>
+            </div>
+            
+            <!-- Doctor 3 - Hombre -->
+            <div class="doctor-card">
+                <img src="https://www.clinicauandes.cl/images/default-source/default-album/medicos/v/dr-pablo-valdes_covarrubias_398x263.jpg?sfvrsn=d9f7869e_2" alt="Dr. Miguel Ángel Ruiz" class="doctor-image">
+                <h3 class="doctor-name">Dr. Miguel Ángel Ruiz</h3>
+                <p class="doctor-description">Traumatólogo deportivo con experiencia en el tratamiento de atletas de alto rendimiento. Especializado en cirugía artroscópica y lesiones deportivas.</p>
+                <div class="specialties">
+                    <span class="specialty">Traumatología</span>
+                    <span class="specialty">Medicina Deportiva</span>
+                </div>
+            </div>
+            
+            <!-- Doctor 4 - Mujer -->
+            <div class="doctor-card">
+                <img src="https://www.clinicauandes.cl/images/default-source/default-album/medicos/c/tahina-chiang-psicologa_398x263_08052020.jpg?sfvrsn=a3dbd9d4_2" alt="Dra. Laura Sánchez" class="doctor-image">
+                <h3 class="doctor-name">Dra. Laura Sánchez</h3>
+                <p class="doctor-description">Dermatóloga especializada en tratamientos estéticos y oncología cutánea. Pionera en técnicas modernas de rejuvenecimiento y cuidado de la piel.</p>
+                <div class="specialties">
+                    <span class="specialty">Dermatología</span>
+                    <span class="specialty">Medicina Estética</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,306 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+    <!-- Estilos CSS para mejorar el diseño -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+    
+        .container {
+            max-width: 600px;
+            margin: 180px auto 80px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+    
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+    
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+    
+        input[readonly] {
+            background-color: #e9ecef;
+        }
+    
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+    
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* Estilos específicos para el modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            margin: 0;
+        }
+
+        .btn-cancel {
+            background-color: #dc3545;
+        }
+
+        .btn-cancel:hover {
+            background-color: #c82333;
+        }
+
+        .btn-resend {
+            background-color: #17a2b8;
+        }
+
+        .btn-resend:hover {
+            background-color: #138496;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    
+        @media (max-width: 768px) {
+            .container {
+                margin: 100px 20px 20px 20px;
+                padding: 15px;
+            }
+            
+            .modal-content {
+                margin: 20% auto;
+                width: 95%;
+                padding: 15px;
+            }
+        }
+    </style>
+    
+    <div class="container">
+        <h1>Mi Perfil</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% if messages %}
+            <div class="alert alert-info">
+                {% for message in messages %}
+                <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="id_RUT">RUT:</label>
+                {{ form.RUT }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_nombre_completo">Nombre Completo:</label>
+                {{ form.nombre_completo }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_email">Correo Electrónico:</label>
+                {{ form.email }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_password_actual">Contraseña Actual:</label>
+                {{ form.password_actual }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_password_new">Contraseña Nueva:</label>
+                {{ form.password_new }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+        </form>
+    </div>
+    
+    {% if user.rol == 'PACIENTE' %}
+    <div class="container mt-4">
+        <h3>Recordatorios</h3>
+        <div class="form-group">
+            <label class="form-check-label d-flex justify-content-between align-items-center">
+                Recordatorio de leche
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="switchLeche"
+                        {% if paciente.recordatorio_leche %}checked{% endif %}
+                        {% if not tiene_hijo_menor_tres %}disabled{% endif %}>
+                    <label class="custom-control-label" for="switchLeche"></label>
+                </div>
+            </label>
+            {% if not tiene_hijo_menor_tres %}
+            <small class="text-muted">
+                * Debe tener un hijo menor a 3 años para activar este recordatorio
+            </small>
+            {% endif %}
+        </div>
+        
+        <div class="form-group mt-3">
+            <label class="form-check-label d-flex justify-content-between align-items-center">
+                Recordatorio de comida
+                <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" id="switchComida"
+                        {% if paciente.recordatorio_comida %}checked{% endif %}
+                        {% if not es_adulto_mayor %}disabled{% endif %}>
+                    <label class="custom-control-label" for="switchComida"></label>
+                </div>
+            </label>
+            {% if not es_adulto_mayor %}
+            <small class="text-muted">
+                * Debe ser mayor de 70 años para activar este recordatorio
+            </small>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    
+    {% if show_modal %}
+    <div id="verificationModal" class="modal fade show" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <h2>Verificar nuevo correo electrónico</h2>
+                <p>Se ha enviado un código de verificación a {{ request.session.new_email }}.</p>
+                
+                <form method="post" action="{% url 'verify_email' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        {{ verification_form.code.label_tag }}
+                        {{ verification_form.code }}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Confirmar correo</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+                
+                <form method="post" action="{% url 'resend_code' %}" style="margin-top: 10px;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link">Enviar nuevo código</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var verificationModal = document.getElementById('verificationModal');
+            if (verificationModal) {
+                $(verificationModal).modal('show');
+    
+                $(verificationModal).on('click', function(event) {
+                    if (event.target === verificationModal) {
+                        $(verificationModal).modal('hide');
+                    }
+                });
+            }
+        });
+    
+        const switchLeche = document.getElementById('switchLeche');
+        const switchComida = document.getElementById('switchComida');
+    
+        function toggleReminder(tipo, elemento) {
+            fetch(`/toggle-reminder/${tipo}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `estado=${elemento.checked}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    elemento.checked = !elemento.checked;
+                    alert(data.error);
+                } else if (data.success) {
+                    alert(`El recordatorio de ${tipo} ha sido ${elemento.checked ? 'activado' : 'desactivado'}.`);
+                    location.reload();  // Recargar la página para reflejar los cambios
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                elemento.checked = !elemento.checked;
+            });
+        }
+    
+        if (switchLeche) {
+            switchLeche.addEventListener('change', () => toggleReminder('leche', switchLeche));
+        }
+    
+        if (switchComida) {
+            switchComida.addEventListener('change', () => toggleReminder('comida', switchComida));
+        }
+    
+    function cancelVerification() {
+        document.getElementById('verificationModal').style.display = 'none';
+        window.location.href = '{% url "perfil" %}';
+    }
+    </script>
+    {% endif %}
+    
+{% endblock %}

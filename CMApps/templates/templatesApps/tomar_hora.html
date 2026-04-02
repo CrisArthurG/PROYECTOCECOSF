@@ -1,0 +1,91 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Agendar Cita Médica{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita Médica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .search-container input[type="text"] {
+            width: 50%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<div class="container">
+    <h2>Agendar Cita Médica</h2>
+
+    <!-- Mostrar mensajes de éxito o error -->
+    {% if messages %}
+        <div class="alert">
+            {% for message in messages %}
+                <p class="alert-message">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" id="appointmentForm">
+        {% csrf_token %}
+        <div>
+            {{ form.medico.label_tag }} {{ form.medico }}
+        </div>
+        <div>
+            {{ form.hora.label_tag }} {{ form.hora }}
+        </div>
+        <button type="submit" class="btn btn-primary">Agendar Hora</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('id_medico').addEventListener('change', function () {
+        var medicoId = this.value;
+        var horaField = document.getElementById('id_hora');
+
+        // Limpiar las opciones de hora disponibles
+        horaField.innerHTML = '<option value="">---------</option>';
+
+        if (medicoId) {
+            fetch(`/obtener_horas_disponibles/?medico_id=${medicoId}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.horas.forEach(hora => {
+                        var option = document.createElement('option');
+                        option.value = hora.id;
+                        option.textContent = `${hora.fecha} - ${hora.hora}`;
+                        horaField.appendChild(option);
+                    });
+                });
+        }
+    });
+</script>
+
+{% endblock %}

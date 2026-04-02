@@ -1,0 +1,70 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Recuperar Contraseña - Cecosf Atacama{% endblock %}
+
+{% block content %}
+
+<style>
+    .recovery-container {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark)); /* Fondo azul */
+        padding: 2rem 3rem;
+        margin: 2rem auto;
+        border-radius: 20px;
+        max-width: 400px;
+        color: white;
+        text-align: center;
+    }
+    .recovery-container h2 {
+        margin-bottom: 1.5rem;
+        color: white;
+    }
+    .recovery-container form {
+        display: flex;
+        flex-direction: column;
+    }
+    .recovery-container input {
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .recovery-container button {
+        padding: 0.8rem;
+        border-radius: 10px;
+        border: none;
+        background: #1E90FF;  /* Botón celeste */
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    .recovery-container button:hover {
+        background: var(--primary-dark);
+        color: white;
+    }
+    .recovery-container .links {
+        margin-top: 1rem;
+    }
+    .recovery-container .links a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    .recovery-container .links a:hover {
+        color: #ADD8E6;
+    }
+</style>
+
+<div class="recovery-container">
+    <h2>Recuperar Contraseña</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="email" name="correo_electronico" placeholder="Correo Electrónico" required>
+        <button type="submit">Recuperar Contraseña</button>
+    </form>
+    <div class="links">
+        <a href="{% url 'iniciar_sesion' %}">Volver</a>
+    </div>
+</div>
+
+{% endblock %}

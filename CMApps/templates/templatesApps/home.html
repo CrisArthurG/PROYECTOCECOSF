@@ -1,0 +1,55 @@
+{% extends 'templatesApps/base.html' %}
+
+{% block title %}Inicio - Cecosf Atacama{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section { 
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+        padding: 2rem 3rem;
+        margin: 2rem auto; 
+        border-radius: 20px; 
+        max-width: none;
+        width: 70%;
+        color: white; 
+        text-align: center;
+    }
+
+.info-cards {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.info-card {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+</style>
+
+<section class="hero-section">
+    <h1>Cuidamos tu salud</h1>
+    <p>Atención médica de calidad con tecnología de vanguardia</p>
+</section>
+
+<div class="info-cards">
+    <div class="info-card">
+        <h3>Horario de Atención</h3>
+        <p>Lunes a Viernes<br>08:00 a 17:00 hrs.</p>
+    </div>
+    <div class="info-card">
+        <h3>Ubicación</h3>
+        <p>Segunda Avenida 1462<br>San Miguel, Región Metropolitana</p>
+    </div>
+    <div class="info-card">
+        <h3>Contacto</h3>
+        <p>contacto@cesfamatacama.cl</p>
+    </div>
+</div>
+{% endblock %}
